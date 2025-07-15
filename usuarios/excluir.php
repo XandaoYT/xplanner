@@ -1,10 +1,17 @@
 <?php
-include("./conexao.php");
-include("../includes/verificar-autenticacao.php");
+session_start();
+require_once "../conexao.php";
 
-$id = $_GET['id'];
-$stmt = $conn->prepare("DELETE FROM usuarios WHERE id = :id");
-$stmt->execute([':id' => $id]);
+if (!isset($_SESSION['admin'])) {
+    header("Location: ../index.php");
+    exit;
+}
+
+$id = $_GET['id'] ?? null;
+if ($id) {
+    $stmt = $conn->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
+    $stmt->execute([$id]);
+}
 
 header("Location: listar.php");
 exit;

@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST['email'];
     $senha = $_POST['senha'];
 
-    $stmt = $conn->prepare("SELECT * FROM usuarios WHERE email = ?");
+    $stmt = $conn->prepare("SELECT * FROM admins WHERE email = ?");
     $stmt->execute([$email]);
     $admin = $stmt->fetch();
 
@@ -35,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input type="email" name="email" required placeholder="Email"><br>
         <input type="password" name="senha" required placeholder="Senha"><br>
         <button type="submit">Entrar</button>
+        <p><a href="cadastro.admin.php">Cadastrar novo administrador</a></p>
     </form>
 </div>
 </body>

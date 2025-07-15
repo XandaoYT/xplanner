@@ -11,5 +11,6 @@
     <a href="usuarios/listar.php">👥 Usuários</a>
     <a href="contratos/listar.php">📄 Contratos</a>
     <a href="atividades/listar.php">✅ Atividades</a>
+    <a href="../usuarios/gerenciar.php">⚙️ Gerenciar Dados</a>
     <a href="index.php">🚪 Sair</a>
 </nav>

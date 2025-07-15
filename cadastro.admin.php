@@ -1,4 +1,10 @@
 <?php
+session_start();
+// Verifica se o usuário já está logado
+if (isset($_SESSION['admin']) && $_SESSION['admin'] === true) {
+    header("Location: dashboard.php");
+    exit;
+}
 require_once "conexao.php";
 
 $stmt = $conn->query("SELECT COUNT(*) FROM admins");
@@ -40,6 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input type="password" name="senha" required placeholder="Senha"><br>
         <input type="password" name="senha2" required placeholder="Confirme a senha"><br>
         <button type="submit">Cadastrar</button>
+        <p><a href="index.php">Voltar ao login</a></p>
     </form>
 </body>
 </html>
