@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST['email'];
     $senha = $_POST['senha'];
 
-    $stmt = $conn->prepare("SELECT * FROM admins WHERE email = ?");
+    $stmt = $conn->prepare("SELECT * FROM usuarios WHERE email = ?");
     $stmt->execute([$email]);
     $admin = $stmt->fetch();
 
@@ -20,23 +20,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
+    <meta charset="UTF-8">
     <title>Login Admin</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="centered-page">
-        <form method="post">
-            <h2>Login Administrador</h2>
-            <?php if (isset($erro)) echo "<p class='alert-error'>$erro</p>"; ?>
-            <input type="email" name="email" required placeholder="Email"><br>
-            <input type="password" name="senha" required placeholder="Senha"><br>
-            <button type="submit">Entrar</button>
-        </form>
-    </div>
+<div class="centered-page">
+    <form method="post">
+        <h2>Login Administrador</h2>
+        <?php if (isset($erro)) echo "<p class='alert-error'>$erro</p>"; ?>
+        <input type="email" name="email" required placeholder="Email"><br>
+        <input type="password" name="senha" required placeholder="Senha"><br>
+        <button type="submit">Entrar</button>
+    </form>
+</div>
 </body>
 </html>
-

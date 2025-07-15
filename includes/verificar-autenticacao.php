@@ -1,6 +1,7 @@
 <?php
 session_start();
-if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
-    header("Location: ../index.php");
+if (!isset($_SESSION['admin'])) {
+    header("Location: index.php");
     exit;
 }
+?>

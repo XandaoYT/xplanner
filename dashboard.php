@@ -1,13 +1,15 @@
 <?php
-require_once "includes/verificar-autenticacao.php"; // Verifica se o usuário está logado
-require_once "includes/header.php";
-require_once "conexao.php";
-
-// Estatísticas básicas
-$total_usuarios = $conn->query("SELECT COUNT(*) FROM usuarios")->fetchColumn();
-$total_contratos = $conn->query("SELECT COUNT(*) FROM contratos")->fetchColumn();
-$total_atividades = $conn->query("SELECT COUNT(*) FROM atividades")->fetchColumn();
+require_once 'includes/verificar-autenticacao.php';
+require_once 'includes/header.php';
 ?>
+
+<main>
+    <h2>Bem-vindo ao XPlanner</h2>
+    <p>Painel administrativo do sistema de planejamento.</p>
+</main>
+
+<?php require_once 'includes/footer.php'; ?>
+
 
 <!DOCTYPE html>
 <html lang="pt-BR">

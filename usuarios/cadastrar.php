@@ -1,26 +1,21 @@
 <?php
-require_once "./conexao.php";
-require_once "../includes/verificar-autenticacao.php";
-require_once "../includes/header.php";
-
+require_once '../conexao.php';
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nome = $_POST['nome'];
     $email = $_POST['email'];
-    $cargo = $_POST['cargo'];
+    $senha = password_hash($_POST['senha'], PASSWORD_DEFAULT);
 
-    $stmt = $conn->prepare("INSERT INTO usuarios (nome, email, cargo) VALUES (?, ?, ?)");
-    $stmt->execute([$nome, $email, $cargo]);
+    $stmt = $conn->prepare("INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)");
+    $stmt->execute([$nome, $email, $senha]);
 
-    echo "<p style='color:green;'>Usuário cadastrado com sucesso!</p>";
+    header("Location: listar.php");
+    exit;
 }
 ?>
-
-<h2>Cadastrar Membro da Equipe</h2>
 <form method="post">
-    <input type="text" name="nome" placeholder="Nome completo" required>
-    <input type="email" name="email" placeholder="Email (informativo)" required>
-    <input type="text" name="cargo" placeholder="Cargo ou função" required>
+    <h2>Cadastrar Usuário</h2>
+    <input type="text" name="nome" placeholder="Nome" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="password" name="senha" placeholder="Senha" required><br>
     <button type="submit">Salvar</button>
 </form>
-
-<?php include("../includes/footer.php"); ?>
